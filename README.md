@@ -21,6 +21,21 @@ The code uses default XAMPP MySQL credentials:
 - User: `root`
 - Password: `` (blank)
 
+## Docker local development
+
+This repo now includes Docker support for local development.
+
+1. Install Docker Desktop.
+2. From the project root run:
+   ```bash
+   docker-compose up --build
+   ```
+3. Visit:
+   - User: `http://localhost:8080/main/index.php`
+   - Admin: `http://localhost:8080/admin/index.php`
+
+The database will be initialized from `rental.sql`.
+
 ## Notes
 
 - This project is PHP/MySQL and cannot be deployed directly on Netlify or Vercel.
@@ -30,3 +45,4 @@ The code uses default XAMPP MySQL credentials:
   - DigitalOcean App Platform
   - Cloudways
   - A VPS with Apache/Nginx and PHP
+- For Docker-capable hosting, use the included `Dockerfile` and `docker-compose.yml`.
