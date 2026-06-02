@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+*{
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-padding-top: 2rem;
+    scroll-behavior: smooth;
+    list-style: none;
+    text-decoration: none;
+}
+:root{ 
+    --background: #eeeff1;
+    --main-color: #fe5b3d;
+    --second-color: #ffac38;
+    --text-color: #444;
+    --gradient: linear-gradient(#fe5b3d,#ffac38);
+}
+/* custom scroll bar */
+html::-webkit-scrollbar{
+    width: 0.5rem;
+}
+html::-webkit-scrollbar-track{
+       background: transparent;
+}
+html::-webkit-scrollbar-thumb{
+    background: var(--main-color);
+    border-radius: 5rem;
+}
+section{
+    padding: 50px 100px ;
+    background: #eeeff1;
+}
+header{
+    position: fixed;
+    width: 100%;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #eeeff1;
+    padding: 15px 100px;
+}
+.logo img{
+    width: 40px;
+}
+.navbar{
+    display: flex;
+    
+}
+.navbar li{
+    position: relative;
+}
+.navbar a{
+    font-size: 1rem;
+    padding: 10px 20px;
+    color: var(--text-color);
+    font-weight: 500;
+}
+.navbar a::after{
+    content: "";
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right,#fe5b3d,#474fa0);
+    transform: scaleX(0);
+    transform-origin: bottom left;
+    transition: transform  0.5s ease-in-out ;
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    transition: 0.5s;
+}
+.navbar a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+#menu-icon{
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10001;
+    display: none;
+}
+.header-btn a{
+    padding: 20px 20px;
+    
+   
+    
+}
+.header-btn .btn{
+    background: #474fa0;
+    color: #fff;
+    border-radius: 0.5rem;
+
+}
+.header-btn .btn:hover{
+ background: var(--main-color);
+}
+.home{
+    width: 100%;
+    min-width: 100vh;
+    position: relative;
+    background: url(img/home.png);
+    background-repeat: no-repeat;
+    background-position: center right;
+    background-size: cover;
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(2,1fr);
+}
+.text h1{
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    margin-top: 100px;
+}
+.text span{
+    color: var(--main-color);
+}
+.text p{
+    margin: 0.5rem 0 1rem;
+}
+.heading{
+
+    text-align: center;
+}
+.heading span{
+
+    font-weight: 500;
+    text-transform: uppercase;
+}
+.heading h1{
+
+    font-size: 2rem;
+}
+.bikes-container{
+    
+    display: grid; 
+    grid-template-columns: repeat(3, 375px);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.bikes-container .box{
+    padding: 15px;
+    border-radius: 1rem;
+    box-shadow:1px 4px 15px black;
+}
+.bikes-container .box .box-img{
+    width: 100% ;
+    height: 200px ;
+}
+.bikes-container .box .box-img img{
+    width: 100%;
+    height: 100%;
+    border-radius: 1rem;
+    object-fit: cover;
+    object-position: center;
+}
+.bikes-container .box p{
+
+    padding: 0 10px;
+    border: 1px solid var(--text-color);
+    width: 150px;
+    border-radius: 0.5rem;
+    margin: 1rem 0 1rem;
+}
+.bikes-container .box h3{
+    font-weight: 500;
+    
+}
+.bikes-container .box h2{
+    font-size:1.1rem ;
+    font-weight: 600;
+    color: var(--main-color);
+    margin:0.2rem 0 0.5rem ;
+
+}
+.bikes-container .box h2 span{
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-color);
+
+}
+.bikes-container .box .btn {
+    display: flex;
+    width: 100%; /* Change the width to 100% */
+    justify-content: center;
+    background: #474fa0;
+    color: #fff;
+    
+    padding: 10px;
+    border-radius: 0.5rem;
+}
+.bikes-container .box .btn:hover{
+
+    background: var(--main-color);
+}
+.cars-container{
+    
+    display: grid; 
+    grid-template-columns: repeat(3, 375px);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.cars-container .box{
+    padding: 15px;
+    border-radius: 1rem;
+    box-shadow:1px 4px 15px black;
+}
+.cars-container .box .box-img{
+    width: 100% ;
+    height: 200px ;
+}
+.cars-container .box .box-img img{
+    width: 100%;
+    height: 100%;
+    border-radius: 1rem;
+    object-fit: cover;
+    object-position: center;
+}
+.cars-container .box p{
+
+    padding: 0 10px;
+    border: 1px solid var(--text-color);
+    width: 150px;
+    border-radius: 0.5rem;
+    margin: 1rem 0 1rem;
+}
+.cars-container .box h3{
+    font-weight: 500;
+}
+.cars-container .box h2{
+    font-size:1.1rem ;
+    font-weight: 600;
+    color: var(--main-color);
+    margin:0.2rem 0 0.5rem ;
+
+}
+.cars-container .box h2 span{
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-color);
+
+}
+.cars-container .box .btn {
+    display: flex;
+    width: 100%; /* Change the width to 100% */
+    justify-content: center;
+    background: #474fa0;
+    color: #fff;
+    padding: 10px;
+    border-radius: 0.5rem;
+}
+.cars-container .box .btn:hover{
+
+    background: var(--main-color);
+}
+.heading{
+
+    text-align: center;
+}
+.heading span{
+
+    font-weight: 500;
+    text-transform: uppercase;
+}
+.heading h1{
+
+    font-size: 2rem;
+}.heading{
+
+    text-align: center;
+}
+.heading span{
+
+    font-weight: 500;
+    text-transform: uppercase;
+}
+.heading h1{
+
+    font-size: 2rem;
+}
+.container {
+    display: flex;
+}
+.iframe-container {
+    flex: 1;
+    margin-right: 20px;
+}
+.card-view {
+    flex: 1;
+    background-color: #f2f2f2;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+

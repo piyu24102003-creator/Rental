@@ -1,0 +1,23 @@
+# Ignore local environment and temporary files
+*.log
+*.tmp
+*.env
+.DS_Store
+Thumbs.db
+npm-debug.log*
+node_modules/
+.idea/
+.vscode/
+coverage/
+
+# Ignore PHPStorm metadata
+*.iml
+
+# Ignore compiled assets
+*.cache
+
+# Ignore OS files
+desktop.ini
+
+# Ignore XAMPP local config backup files
+*.bak
