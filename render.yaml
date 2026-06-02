@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: rental-php-app
+    repo: https://github.com/piyu24102003-creator/Rental.git
+    branch: main
+    runtime: docker
+    dockerfilePath: Dockerfile
+    dockerCommand: /usr/sbin/apache2ctl -D FOREGROUND
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: rental
+    healthCheckPath: /
+    plan: starter

@@ -45,9 +45,30 @@ For remote deployment, this project now reads database credentials from environm
 - `DB_PASSWORD`
 - `DB_NAME`
 
-If your platform supports Docker, you can deploy the repository with the existing `Dockerfile` and `docker-compose.yml` (for local testing) and use a separate managed MySQL service for production.
+Render deploys this app as a Docker service, but Render does not provide a managed MySQL database. You must use an external MySQL-compatible database service and set the environment variables above to match that service.
 
-In your hosting provider, set the environment variables above to match your MySQL service connection information.
+This repo includes a Render blueprint at `render.yaml` for a Docker-based web service.
+
+### Deploy on Render
+
+1. Create a Render account.
+2. Connect your GitHub repo: `https://github.com/piyu24102003-creator/Rental.git`.
+3. Add a new Web Service and choose the repo and branch `main`.
+4. Use the existing `Dockerfile` from this project.
+5. Set environment variables:
+   - `DB_HOST`
+   - `DB_USER`
+   - `DB_PASSWORD`
+   - `DB_NAME` (usually `rental`)
+6. Deploy the service.
+
+### Recommended MySQL hosts for Render
+
+- ClearDB
+- PlanetScale (MySQL compatibility mode)
+- Amazon RDS / Amazon Aurora MySQL
+- DigitalOcean Managed Databases (MySQL)
+- Any other external MySQL server you control
 
 ## Notes
 
