@@ -15,5 +15,5 @@ services:
         sync: false
       - key: DB_NAME
         value: rental
-    healthCheckPath: /
+    healthCheckPath: /main/index.php
     plan: starter
