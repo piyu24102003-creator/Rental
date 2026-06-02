@@ -1,12 +1,9 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // 1. SESSION MANAGEMENT AND AUTHENTICATION CHECK
 session_start();
 
 // --- Configuration ---
-$host = "localhost";
-$db_username = "root";
-$db_password = "";
-$database = "rental";
 // ---------------------
 
 // Initialize variables for messages
@@ -28,7 +25,7 @@ if (!isset($_SESSION['admin_email']) && isset($_COOKIE['admin_login_email'])) {
 $logged_in_admin_email = $_SESSION['admin_email'];
 
 // Create connection
-$conn = new mysqli($host, $db_username, $db_password, $database);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 if ($conn->connect_error) {
     die("Database connection failed: " . $conn->connect_error);
@@ -39,7 +36,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Escape user inputs for security
     $adminname = trim($_POST['name'] ?? '');
     $newEmail = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
     $confirmpassword = $_POST['confirmpassword'] ?? '';
     $sessionemail_old = $logged_in_admin_email; // The email before update
 

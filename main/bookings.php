@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // 1. Start Session
 session_start();
 
@@ -24,10 +25,6 @@ require 'PHPMailer/src/SMTP.php';
 // ------------------------------------\
 
 // --- GLOBAL CONFIGURATION ---
-$host = "localhost"; 
-$db_username = "root"; 
-$db_password = ""; 
-$database = "rental"; 
 $admin_email = 'anshkayasth1007@gmail.com'; 
 $admin_name = "Cars4Rent Support Team";
 $smtp_host = 'smtp.gmail.com'; 
@@ -144,7 +141,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'cancel_booking' &&
         $email = $_POST['email'];
         $price = floatval($_POST['price']);
         
-        $conn = new mysqli($host, $db_username, $db_password, $database);
+        $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
         if ($conn->connect_error) {
             echo json_encode(['status' => 'error', 'message' => 'DB Connection failed: ' . $conn->connect_error]);
             die();
@@ -270,7 +267,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'send_otp_return' && isset($
         $email = $_POST['email'];
         $otp = str_pad(rand(1, 999999), 6, '0', STR_PAD_LEFT); 
 
-        $conn = new mysqli($host, $db_username, $db_password, $database);
+        $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
         if ($conn->connect_error) {
             echo json_encode(['status' => 'error', 'message' => 'DB Connection failed.']);
             die();
@@ -622,7 +619,7 @@ button, .btn-primary, .btn-receipt, .btn-return, .btn-cancel, .btn-resend {
         <tbody>
             <?php
             // Database Connection for Display
-            $conn = new mysqli($host, $db_username, $db_password, $database);
+            $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
             if ($conn->connect_error) { die("<tr><td colspan='8'>Connection failed: " . $conn->connect_error . "</td></tr>"); }
             $sql = "SELECT rental_id, registration_no, pickupdate, returndate, price, remarks, otp 
                     FROM rented 

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 session_start();
 $sessionemail = $_SESSION["sessionemail"];
 
@@ -9,13 +10,13 @@ $passwordDB = "";
 $dbname = "rental"; // Replace with your actual database name
 
 // Escape user inputs for security
-$username = $_POST['username'];  
+$username = $_POST['username'];
 $email = $_POST['email'];
 $contactno = $_POST['contactno'];
 $password = $_POST['password'];
 
 // Create connection
-$conn = new mysqli($servername, $usernameDB, $passwordDB, $dbname);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 // Check connection
 if ($conn->connect_error) {
@@ -49,4 +50,3 @@ if ($checkEmailResult->num_rows > 0 && $email !== $sessionemail) {
 
 // Close the database connection
 mysqli_close($conn);
-?>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // --- 1. SESSION MANAGEMENT AND AUTHENTICATION CHECK ---
 session_start();
 
@@ -7,10 +8,6 @@ session_start();
 // IMPORTANT: Replace these placeholder values with your ACTUAL credentials.
 
 // --- Database Credentials ---
-$host = "localhost"; 
-$username = "root"; 
-$password = ""; // Your MySQL password
-$database = "rental"; // Your database name
 
 // --- Email Credentials (PHPMailer) ---
 // IMPORTANT: For Gmail, $smtp_password MUST be an App Password, not your account password.
@@ -119,7 +116,7 @@ if (isset($_POST['query_id_reply']) && isset($_POST['reply_content']) && isset($
     }
 
     // 2. Database Configuration (Using embedded config variables)
-    $conn = new mysqli($host, $username, $password, $database);
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
     if ($conn->connect_error) {
         echo json_encode(['status' => 'warning', 'message' => 'Email sent successfully, but database connection failed. Query status NOT updated.']);
@@ -531,7 +528,7 @@ label { font-weight: 600; color: var(--text-color); margin-bottom: 5px; display:
                 <tbody id="pendingQueriesBody">
                     <?php
                     // Database Configuration (Using embedded config variables)
-                    $conn = mysqli_connect($host, $username, $password, $database);
+                    $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
                     if (!$conn) {
                         die("<tr><td colspan='5'>Connection failed: " . mysqli_connect_error() . "</td></tr>");

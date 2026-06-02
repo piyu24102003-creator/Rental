@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 session_start();
 $error_message = "";
 $admin_name = "";
@@ -12,13 +13,9 @@ if (isset($_POST['signup'])) {
     $admin_password = $_POST['password'];
     
     // Database connection parameters
-    $servername = "localhost";
-    $username = "root"; // Replace with your MySQL username
-    $password = ""; // Replace with your MySQL password
-    $dbname = "rental"; // Replace with your database name
 
     // Create connection
-    $conn = new mysqli($servername, $username, $password, $dbname);
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
     // Check connection
     if ($conn->connect_error) {

@@ -1,12 +1,9 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // 1. Start Session
 session_start();
 
 // --- Configuration ---
-$host = "localhost"; 
-$db_username = "root"; 
-$db_password = ""; 
-$database = "rental"; 
 // ---------------------
 
 // Initialize variables
@@ -26,7 +23,7 @@ if (!isset($_SESSION['sessionemail'])) {
 $sessionemail = $_SESSION['sessionemail'];
 
 // Initialize database connection
-$conn = new mysqli($host, $db_username, $db_password, $database);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 if ($conn->connect_error) { 
     die("Database connection failed: " . $conn->connect_error);

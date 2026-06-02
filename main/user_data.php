@@ -1,9 +1,10 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 session_start();
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-  
+
     $registration_no = $_POST['registration_nos'];
-    
+
 
     // Add your registration logic here
     // For simplicity, let's assume a hardcoded validation
@@ -12,7 +13,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $passwordDB = "";
     $dbname = "rental"; // Replace with your actual database name
 
-    $conn = mysqli_connect($servername, $usernameDB, $passwordDB, $dbname);
+    $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
     if (!$conn) {
         die("Connection failed: " . mysqli_connect_error());
     }
@@ -22,16 +23,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $checkResult = mysqli_query($conn, $checkQuery);
 
     if (mysqli_num_rows($checkResult) > 0) {
-         $row =mysqli_fetch_assoc($checkResult);
-         
-         $_SESSION['registration_no']=$row['registration_no'];
-         $_SESSION['vehicalname']=$row['vehicalname'];
-         $_SESSION['price']=$row['price'];
-         $_SESSION['vehical_type']=$row['vehical_type'];
+        $row = mysqli_fetch_assoc($checkResult);
+
+        $_SESSION['registration_no'] = $row['registration_no'];
+        $_SESSION['vehicalname'] = $row['vehicalname'];
+        $_SESSION['price'] = $row['price'];
+        $_SESSION['vehical_type'] = $row['vehical_type'];
         header("location:update_vehical.php");
-    }    
-         mysqli_close($conn);
-       
+    }
+    mysqli_close($conn);
 }
 if (isset($_POST['update'])) {
     // Retrieve updated values from the form
@@ -41,7 +41,7 @@ if (isset($_POST['update'])) {
     $vehical_type = $_POST['vehical_type'];
 
     // Connect to the database
-    $conn = mysqli_connect($servername, $usernameDB, $passwordDB, $dbname);
+    $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
     if (!$conn) {
         die("Connection failed: " . mysqli_connect_error());
     }
@@ -59,4 +59,3 @@ if (isset($_POST['update'])) {
     // Close database connection
     mysqli_close($conn);
 }
-?>

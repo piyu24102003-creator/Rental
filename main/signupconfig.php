@@ -1,11 +1,12 @@
 <?php
 
+require_once __DIR__ . '/../db_config.php';
 // Enable error reporting for debugging
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
 // Establish a database connection
-$conn = mysqli_connect("localhost", "root", "", "rental");
+$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 // Check the connection
 if (!$conn) {
@@ -15,7 +16,6 @@ if (!$conn) {
 // Retrieve data from the submitted form
 $username = mysqli_real_escape_string($conn, $_POST['username']);
 $email = mysqli_real_escape_string($conn, $_POST['email']);
-$password = mysqli_real_escape_string($conn, $_POST['password']);
 $contactno = mysqli_real_escape_string($conn, $_POST['contactno']);
 
 // Hash the password for security

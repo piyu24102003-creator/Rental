@@ -1,17 +1,17 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // Enable error reporting for debugging
 error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
 session_start();
-$conn = mysqli_connect("localhost", "root", "", "rental");
+$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
 
 $email = mysqli_real_escape_string($conn, $_POST['useremail']);
-$password = mysqli_real_escape_string($conn, $_POST['userpassword']);
 
 // Use prepared statements to select data from the database
 $stmt = mysqli_prepare($conn, "SELECT * FROM users WHERE email=?");

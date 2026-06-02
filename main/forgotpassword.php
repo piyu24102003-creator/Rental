@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // Start the session
 session_start();
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
@@ -15,7 +17,7 @@ $db_username = "root";
 $db_password = "";
 $dbname = "rental";
 
-$conn = new mysqli($servername, $db_username, $db_password, $dbname);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
@@ -41,7 +43,7 @@ $success_message = '';
 // --- STEP 1: Email Request (Check if email exists and send OTP) ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_reset'])) {
     $email = trim($_POST['email']);
-    
+
     if (empty($email)) {
         $error_message = "Please enter your email address.";
     } else {
@@ -50,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_reset'])) {
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $result = $stmt->get_result();
-        
+
         if ($result->num_rows === 0) {
             $error_message = "The email address is not recognized or not verified.";
         } else {
@@ -71,14 +73,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_reset'])) {
                 $mail->isSMTP();
                 $mail->Host = 'smtp.gmail.com';
                 $mail->SMTPAuth = true;
-                $mail->Username = 'anshkayasth1007@gmail.com'; 
+                $mail->Username = 'anshkayasth1007@gmail.com';
                 $mail->Password = 'pyokbzpxopaebqfz'; // Use your App Password here
                 $mail->SMTPSecure = 'tls';
                 $mail->Port = 587;
 
                 $mail->setFrom('anshkayasth1007@gmail.com', 'Vehicle Rental App');
                 $mail->addAddress($email, $user_data['username']);
-                
+
                 $mail->isHTML(false);
                 $mail->Subject = 'Password Reset Verification Code';
                 $mail->Body = "Hello {$user_data['username']},\n\nYou requested a password reset. Your 6-digit verification code is:\n\n$otp\n\nThis code will expire in 5 minutes.\n\nRegards,\nTeam";
@@ -100,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verify_otp'])) {
     $entered_otp = trim($_POST['otp']);
     $session_otp = $_SESSION['reset_otp'] ?? null;
     $expiry = $_SESSION['reset_otp_expiry'] ?? 0;
-    
+
     if (time() > $expiry) {
         $error_message = "The verification code has expired. Please restart the process.";
         // Force restart
@@ -136,16 +138,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reset_password'])) {
     } else {
         // Hash the new password
         $hashedPassword = password_hash($new_pass, PASSWORD_DEFAULT);
-        
+
         // Update the password in the database
         $stmt = $conn->prepare("UPDATE users SET password = ? WHERE email = ?");
-        
+
         if ($stmt === false) {
             // Error handling for prepare statement failure
             $error_message = "Database Error (Prepare): " . $conn->error;
         } else {
             $stmt->bind_param("ss", $hashedPassword, $email);
-            
+
             if ($stmt->execute()) {
                 // Check if any rows were affected
                 if ($stmt->affected_rows === 1) {
@@ -171,6 +173,7 @@ $conn->close();
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -182,15 +185,17 @@ $conn->close();
             --background: linear-gradient(to right, #b5b5b5 0%, #c7c7c7 40%, #d8d8d8 70%, #e8e8e8 100%);
             --main-color: #fe5b3d;
             --text-color: #222222;
-            --gradient-surface: linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(230,230,230,0.8) 100%);
+            --gradient-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(230, 230, 230, 0.8) 100%);
             --border-radius: 18px;
             --transition-duration: 0.4s;
         }
+
         body.dark-theme {
             --background: linear-gradient(to right, #1a1a1a 0%, #202020 40%, #292929 70%, #303030 100%);
             --text-color: #e8e8e8;
             --gradient-surface: linear-gradient(135deg, rgba(40, 40, 40, 0.7) 0%, rgba(55, 55, 55, 0.8) 100%);
         }
+
         body {
             font-family: 'Inter', sans-serif;
             display: flex;
@@ -202,47 +207,116 @@ $conn->close();
             color: var(--text-color);
             transition: background var(--transition-duration) ease;
         }
+
         .login-container {
             background: var(--gradient-surface);
             backdrop-filter: blur(12px);
             padding: 40px;
             border-radius: var(--border-radius);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             width: 100%;
             max-width: 400px;
             text-align: center;
         }
-        h2 { margin-bottom: 20px; color: var(--main-color); }
-        p { margin-bottom: 20px; font-size: 0.9rem; color: var(--text-color); }
-        .form-group { margin-bottom: 20px; text-align: left; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--main-color);
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
         .form-group input {
-            width: 100%; padding: 12px; border-radius: 8px;
-            border: 1px solid #ccc; outline: none; box-sizing: border-box; 
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            box-sizing: border-box;
         }
+
         .btn-login {
-            width: 100%; padding: 12px; background: var(--main-color);
-            color: white; border: none; border-radius: 8px;
-            font-weight: 700; cursor: pointer; transition: 0.3s;
+            width: 100%;
+            padding: 12px;
+            background: var(--main-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
         }
-        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(254, 91, 61, 0.4); }
-        .error-msg { color: #e74c3c; margin-top: 10px; font-size: 0.9rem; display: flex; align-items: center; justify-content: center;}
-        .success-msg { color: #2ecc71; margin-bottom: 15px; font-size: 0.9rem; }
-        .signup-link { display: block; margin-top: 15px; color: var(--text-color); text-decoration: none; font-size: 0.9rem; }
-        .signup-link:hover { color: var(--main-color); text-decoration: underline; }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(254, 91, 61, 0.4);
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-msg {
+            color: #2ecc71;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .signup-link {
+            display: block;
+            margin-top: 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .signup-link:hover {
+            color: var(--main-color);
+            text-decoration: underline;
+        }
+
         /* Theme Toggle */
         #theme-toggle-btn {
-            position: absolute; top: 20px; right: 20px;
-            background: rgba(255,255,255,0.2); border: none; 
-            padding: 10px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; color: var(--text-color);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-color);
         }
     </style>
 </head>
+
 <body>
     <button id="theme-toggle-btn" onclick="toggleTheme()"><i id="theme-icon" class='bx bxs-sun'></i></button>
 
     <div class="login-container">
-        
+
         <?php if (!empty($error_message)): ?>
             <p class="error-msg"><i class='bx bx-error-circle' style='margin-right:5px;'></i> <?= htmlspecialchars($error_message); ?></p>
         <?php endif; ?>
@@ -254,7 +328,7 @@ $conn->close();
         <?php if ($step == 1): ?>
             <h2>Forgot Password</h2>
             <p>Enter your email address to receive a verification code.</p>
-            
+
             <form method="POST" action="">
                 <div class="form-group">
                     <label>Email Address</label>
@@ -274,7 +348,7 @@ $conn->close();
                     <input type="text" name="otp" required pattern="\d{6}" maxlength="6" placeholder="Verification Code">
                 </div>
                 <button type="submit" name="verify_otp" class="btn-login">Verify Code</button>
-                
+
                 <a href="forgotpassword.php?reset=1" class="signup-link" style="color:#e74c3c;">Restart Reset Process</a>
             </form>
 
@@ -292,36 +366,37 @@ $conn->close();
                     <input type="password" name="conf_password" required placeholder="Confirm new password">
                 </div>
                 <button type="submit" name="reset_password" class="btn-login">Reset Password</button>
-                
+
                 <a href="forgotpassword.php?reset=1" class="signup-link" style="color:#e74c3c;">Cancel and Restart</a>
             </form>
         <?php endif; ?>
 
     </div>
 
-<script>
-    const body = document.body;
-    const themeIcon = document.getElementById('theme-icon');
+    <script>
+        const body = document.body;
+        const themeIcon = document.getElementById('theme-icon');
 
-    function applyTheme(theme) {
-        if (theme === 'dark') {
-            body.classList.add('dark-theme');
-            themeIcon.classList.replace('bxs-sun', 'bxs-moon');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            body.classList.remove('dark-theme');
-            themeIcon.classList.replace('bxs-moon', 'bxs-sun');
-            localStorage.setItem('theme', 'light');
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark-theme');
+                themeIcon.classList.replace('bxs-sun', 'bxs-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-theme');
+                themeIcon.classList.replace('bxs-moon', 'bxs-sun');
+                localStorage.setItem('theme', 'light');
+            }
         }
-    }
 
-    function toggleTheme() {
-        const newTheme = body.classList.contains('dark-theme') ? 'light' : 'dark';
-        applyTheme(newTheme);
-    }
+        function toggleTheme() {
+            const newTheme = body.classList.contains('dark-theme') ? 'light' : 'dark';
+            applyTheme(newTheme);
+        }
 
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    applyTheme(savedTheme);
-</script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        applyTheme(savedTheme);
+    </script>
 </body>
+
 </html>

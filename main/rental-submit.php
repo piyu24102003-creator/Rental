@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 session_start();
 
 $payid = $_GET['payid'] ?? '';
@@ -9,7 +10,7 @@ $totalprice = $_SESSION['amount'] ?? '';
 $email = $_SESSION['email'] ?? '';
 
 // Database connection
-$conn = mysqli_connect("localhost", "root", "", "rental");
+$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }

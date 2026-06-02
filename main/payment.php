@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // --- 1. CONFIGURATION, SESSION & TOOLKIT SETUP ---
 session_start();
 
@@ -18,10 +19,6 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 // --- Database Credentials ---
-$host = "localhost"; 
-$db_username = "root"; 
-$db_password = ""; 
-$database = "rental"; 
 
 // --- Email Configuration (MUST match bookings.php) ---
 // IMPORTANT: For Gmail, $smtp_password must be an App Password.
@@ -32,7 +29,7 @@ $admin_email = 'anshkayasth1007@gmail.com';
 $admin_name = "Cars4Rent ";
 
 // Create database connection
-$conn = new mysqli($host, $db_username, $db_password, $database);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 if ($conn->connect_error) {
     error_log("Database Connection failed: " . $conn->connect_error);
     die("A critical server error occurred. Please contact support.");

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // 1. SESSION MANAGEMENT AND AUTHENTICATION CHECK
 session_start();
 
@@ -15,12 +16,8 @@ if (!isset($_SESSION['admin_email']) && isset($_COOKIE['admin_login_email'])) {
 $logged_in_admin_email = $_SESSION['admin_email'];
 
 // --- Configuration and Database Connection ---
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "rental";
 
-$conn = mysqli_connect($host, $username, $password, $database);
+$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 if (!$conn) {
     error_log("Database Connection failed: " . mysqli_connect_error());
     die("A critical server error occurred. Please contact support.");

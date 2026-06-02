@@ -1,19 +1,16 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // get_image.php - Dedicated script to serve BLOB images
 // CRITICAL: Do NOT use ob_start() or any HTML output here.
 
 // --- Database Configuration (VERIFY THESE) ---
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "rental";
 
 if (!isset($_GET['regno'])) {
     http_response_code(404);
     die(); 
 }
 
-$conn = @mysqli_connect($host, $username, $password, $database);
+$conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 if (!$conn) {
     http_response_code(500);
     // You can echo an error here for debugging purposes temporarily

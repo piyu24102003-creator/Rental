@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 session_start();
 
 // --- INTEGRATED AJAX QUERY SUBMISSION LOGIC ---
@@ -15,12 +16,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['ajax_submit_query'])) 
     }
 
     // Establish connection to your database
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $dbname = "rental";
 
-    $conn = new mysqli($servername, $username, $password, $dbname);
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
     if ($conn->connect_error) {
         echo json_encode(['status' => 'error', 'message' => 'Database connection failed.']);
@@ -778,7 +775,7 @@ body.dark-theme .card-view textarea:focus {
             </div>
             <section class="bikes-container">
                 <?php
-                $conn = mysqli_connect("localhost", "root", "", "rental");
+                $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
                 if (!$conn) {
                     die("Connection failed: " . mysqli_connect_error());
                 }
@@ -821,7 +818,7 @@ body.dark-theme .card-view textarea:focus {
             </div>
             <section class="cars-container">
                 <?php
-                $conn = mysqli_connect("localhost", "root", "", "rental");
+                $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
                 if (!$conn) {
                     die("Connection failed: " . mysqli_connect_error());
                 }

@@ -36,6 +36,19 @@ This repo now includes Docker support for local development.
 
 The database will be initialized from `rental.sql`.
 
+## Remote deployment
+
+For remote deployment, this project now reads database credentials from environment variables:
+
+- `DB_HOST`
+- `DB_USER`
+- `DB_PASSWORD`
+- `DB_NAME`
+
+If your platform supports Docker, you can deploy the repository with the existing `Dockerfile` and `docker-compose.yml` (for local testing) and use a separate managed MySQL service for production.
+
+In your hosting provider, set the environment variables above to match your MySQL service connection information.
+
 ## Notes
 
 - This project is PHP/MySQL and cannot be deployed directly on Netlify or Vercel.

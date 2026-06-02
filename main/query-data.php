@@ -1,11 +1,8 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // Establish connection to your database
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "rental";
 
-$conn = new mysqli($servername, $username, $password, $dbname);
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 // Check connection
 if ($conn->connect_error) {

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../db_config.php';
 // Start the session
 session_start();
 
@@ -25,13 +26,9 @@ if (isset($_POST['login'])) {
     $remember_me = isset($_POST['remember_me']); 
 
     // --- Database connection parameters ---
-    $servername = "localhost";
-    $username = "root"; 
-    $password = ""; 
-    $dbname = "rental"; 
 
     // Create connection using Object-Oriented MySQLi for Prepared Statements
-    $conn = new mysqli($servername, $username, $password, $dbname);
+    $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
     // Check connection
     if ($conn->connect_error) {
