@@ -37,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
     $contactno = trim($_POST['contactno']);
+    $password = isset($_POST['password']) ? $_POST['password'] : '';
 
     if (empty($username) || empty($email) || empty($contactno) || empty($password)) {
         $error_message = "All fields are required.";
@@ -75,15 +76,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
             try {
                 // Server settings
                 $mail->isSMTP();
-                $mail->Host = 'smtp.gmail.com';
+                $mail->Host = SMTP_HOST;
                 $mail->SMTPAuth = true;
-                $mail->Username = 'anshkayasth1007@gmail.com'; 
-                $mail->Password = 'pyokbzpxopaebqfz'; // Use your App Password here
-                $mail->SMTPSecure = 'tls';
-                $mail->Port = 587;
+                $mail->Username = SMTP_USER; 
+                $mail->Password = SMTP_PASS; 
+                $mail->SMTPSecure = SMTP_SECURE;
+                $mail->Port = SMTP_PORT;
 
                 // Recipients
-                $mail->setFrom('anshkayasth1007@gmail.com', 'Vehicle Rental App');
+                $mail->setFrom(ADMIN_EMAIL, ADMIN_NAME);
                 $mail->addAddress($email, $username);
                 
                 // Content
@@ -92,6 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['signup'])) {
                 $mail->Body = "Hello $username,\n\nThank you for signing up! Your 6-digit verification code is:\n\n$otp\n\nThis code will expire in 5 minutes.\n\nRegards,\nTeam";
 
                 $mail->send();
+
                 $success_message = "A verification code has been sent to " . htmlspecialchars($email) . ".";
             } catch (Exception $e) {
                 // If email fails, revert the step

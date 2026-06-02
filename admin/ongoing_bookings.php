@@ -27,11 +27,11 @@ require 'PHPMailer/src/SMTP.php';
 // --- Configuration and Database Connection ---
 
 // --- GLOBAL EMAIL CONFIGURATION (Must match user-side files) ---
-$admin_email = 'anshkayasth1007@gmail.com'; 
-$admin_name = "Cars4Rent Support Team";
-$smtp_host = 'smtp.gmail.com'; 
-$smtp_username = 'anshkayasth1007@gmail.com'; 
-$smtp_password = 'pyokbzpxopaebqfz'; // **App Password**
+$admin_email = ADMIN_EMAIL; 
+$admin_name = ADMIN_NAME;
+$smtp_host = SMTP_HOST; 
+$smtp_username = SMTP_USER; 
+$smtp_password = SMTP_PASS;
 // ----------------------------------------------------------------
 
 $rental_id = isset($_GET['rental_id']) ? intval($_GET['rental_id']) : 0;
@@ -103,7 +103,7 @@ function sendReturnInvoiceEmail($customer_email, $booking_data, $admin_email, $a
     try {
         $mail->isSMTP(); $mail->Host = $smtp_host; $mail->SMTPAuth = true;
         $mail->Username = $smtp_username; $mail->Password = $smtp_password;
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; $mail->Port = 465;
+        $mail->SMTPSecure = SMTP_SECURE; $mail->Port = SMTP_PORT;
 
         $mail->setFrom($admin_email, $admin_name);
         $mail->addAddress($customer_email);

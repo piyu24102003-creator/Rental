@@ -3,10 +3,7 @@ require_once __DIR__ . '/../db_config.php';
 
 // Add your registration logic here
 // For simplicity, let's assume a hardcoded validation
-$servername = "localhost";
-$usernameDB = "root";
-$passwordDB = "";
-$dbname = "rental"; // Replace with your actual database name
+
 $registration_no = $_GET['registration_no'];
 $pickupdate = $_GET['pickupdate'];
 $today_date = date("Y-m-d");

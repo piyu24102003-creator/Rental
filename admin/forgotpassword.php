@@ -44,16 +44,16 @@ function sendOTP($email, $otp) {
         
         // ******************************************************
         // ** FIX: GMAIL SMTP CONFIGURATION **
-        $mail->Host       = 'smtp.gmail.com'; 
+        $mail->Host       = SMTP_HOST; 
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'anshkayasth1007@gmail.com'; // User's provided email
-        $mail->Password   = 'pyokbzpxopaebqfz';    // User's provided App Password
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; 
-        $mail->Port       = 587; 
+        $mail->Username   = SMTP_USER; 
+        $mail->Password   = SMTP_PASS; 
+        $mail->SMTPSecure = SMTP_SECURE; 
+        $mail->Port       = SMTP_PORT; 
         // ******************************************************
 
         // Recipients
-        $mail->setFrom('no-reply@yourdomain.com', 'Admin Reset');
+        $mail->setFrom(ADMIN_EMAIL, ADMIN_NAME);
         $mail->addAddress($email);
 
         // Content

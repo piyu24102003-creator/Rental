@@ -10,3 +10,5 @@ README.md
 node_modules/
 .vscode/
 .idea/
+rental.sql
+render.yaml

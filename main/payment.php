@@ -22,11 +22,11 @@ use PHPMailer\PHPMailer\Exception;
 
 // --- Email Configuration (MUST match bookings.php) ---
 // IMPORTANT: For Gmail, $smtp_password must be an App Password.
-$smtp_host = 'smtp.gmail.com'; 
-$smtp_username = 'anshkayasth1007@gmail.com'; 
-$smtp_password = 'pyokbzpxopaebqfz'; 
-$admin_email = 'anshkayasth1007@gmail.com'; 
-$admin_name = "Cars4Rent ";
+$smtp_host = SMTP_HOST; 
+$smtp_username = SMTP_USER; 
+$smtp_password = SMTP_PASS; 
+$admin_email = ADMIN_EMAIL; 
+$admin_name = ADMIN_NAME;
 
 // Create database connection
 $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
@@ -84,8 +84,8 @@ function sendReceiptEmail($customer_email, $rental_id, $registrationno, $pickupd
         $mail->SMTPAuth   = true;
         $mail->Username   = $smtp_username;
         $mail->Password   = $smtp_password;
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-        $mail->Port       = 465;
+        $mail->SMTPSecure = SMTP_SECURE;
+        $mail->Port       = SMTP_PORT;
 
         $mail->setFrom($admin_email, $admin_name);
         $mail->addAddress($customer_email);

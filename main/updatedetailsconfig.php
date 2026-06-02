@@ -3,11 +3,7 @@ require_once __DIR__ . '/../db_config.php';
 session_start();
 $sessionemail = $_SESSION["sessionemail"];
 
-// Database connection parameters
-$servername = "localhost";
-$usernameDB = "root";
-$passwordDB = "";
-$dbname = "rental"; // Replace with your actual database name
+
 
 // Escape user inputs for security
 $username = $_POST['username'];

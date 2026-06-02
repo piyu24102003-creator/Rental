@@ -12,11 +12,6 @@ require 'PHPMailer/src/PHPMailer.php';
 require 'PHPMailer/src/SMTP.php';
 
 // --- Database Connection ---
-$servername = "localhost";
-$db_username = "root";
-$db_password = "";
-$dbname = "rental";
-
 $conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 if ($conn->connect_error) {
@@ -71,14 +66,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_reset'])) {
             $mail = new PHPMailer(true);
             try {
                 $mail->isSMTP();
-                $mail->Host = 'smtp.gmail.com';
+                $mail->Host = SMTP_HOST;
                 $mail->SMTPAuth = true;
-                $mail->Username = 'anshkayasth1007@gmail.com';
-                $mail->Password = 'pyokbzpxopaebqfz'; // Use your App Password here
-                $mail->SMTPSecure = 'tls';
-                $mail->Port = 587;
+                $mail->Username = SMTP_USER;
+                $mail->Password = SMTP_PASS;
+                $mail->SMTPSecure = SMTP_SECURE;
+                $mail->Port = SMTP_PORT;
 
-                $mail->setFrom('anshkayasth1007@gmail.com', 'Vehicle Rental App');
+                $mail->setFrom(ADMIN_EMAIL, ADMIN_NAME);
                 $mail->addAddress($email, $user_data['username']);
 
                 $mail->isHTML(false);

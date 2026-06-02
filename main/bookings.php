@@ -25,12 +25,11 @@ require 'PHPMailer/src/SMTP.php';
 // ------------------------------------\
 
 // --- GLOBAL CONFIGURATION ---
-$admin_email = 'anshkayasth1007@gmail.com'; 
-$admin_name = "Cars4Rent Support Team";
-$smtp_host = 'smtp.gmail.com'; 
-$smtp_username = 'anshkayasth1007@gmail.com'; 
-// **CRITICAL: Replace this with your generated Gmail App Password**
-$smtp_password = 'pyokbzpxopaebqfz'; 
+$admin_email = ADMIN_EMAIL; 
+$admin_name = ADMIN_NAME;
+$smtp_host = SMTP_HOST; 
+$smtp_username = SMTP_USER; 
+$smtp_password = SMTP_PASS; 
 // ----------------------------------------------------\
 
 
@@ -105,8 +104,8 @@ function sendCancellationEmail($customer_email, $rental_id, $registrationno, $pi
         $mail->SMTPAuth   = true;
         $mail->Username   = $smtp_username;
         $mail->Password   = $smtp_password; 
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-        $mail->Port       = 465;
+        $mail->SMTPSecure = SMTP_SECURE;
+        $mail->Port       = SMTP_PORT;
 
         $mail->setFrom($admin_email, $admin_name);
         $mail->addAddress($customer_email);
@@ -287,8 +286,8 @@ if (isset($_POST['action']) && $_POST['action'] === 'send_otp_return' && isset($
                 $mail->SMTPAuth   = true;
                 $mail->Username   = $smtp_username;
                 $mail->Password   = $smtp_password;
-                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-                $mail->Port       = 465;
+                $mail->SMTPSecure = SMTP_SECURE;
+                $mail->Port       = SMTP_PORT;
                 $mail->setFrom($admin_email, $admin_name);
                 $mail->addAddress($email);
                 $mail->isHTML(true);

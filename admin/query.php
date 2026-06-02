@@ -12,11 +12,11 @@ session_start();
 // --- Email Credentials (PHPMailer) ---
 // IMPORTANT: For Gmail, $smtp_password MUST be an App Password, not your account password.
 // Make sure you have included the PHPMailer files in a 'phpmailer' directory.
-$smtp_host = 'smtp.gmail.com'; 
-$smtp_username = 'anshkayasth1007@gmail.com'; // Your SMTP Username (usually your email)
-$smtp_password = 'pyokbzpxopaebqfz'; // Your SMTP App Password or actual password
-$admin_email = 'anshkayasth1007@gmail.com'; // Admin Sender Email
-$admin_name = "Cars4Rent Support Team"; // Admin Sender Name
+$smtp_host = SMTP_HOST; 
+$smtp_username = SMTP_USER; 
+$smtp_password = SMTP_PASS; 
+$admin_email = ADMIN_EMAIL; 
+$admin_name = ADMIN_NAME;
 
 // Centralized Redirect Logic
 if (!isset($_SESSION['admin_email']) && !isset($_COOKIE['admin_login_email'])) {
@@ -75,9 +75,8 @@ if (isset($_POST['query_id_reply']) && isset($_POST['reply_content']) && isset($
         $mail->Username   = $smtp_username; // Loaded from embedded config
         $mail->Password   = $smtp_password; // Loaded from embedded config
         
-        // --- Recommended Secure Configuration (SSL on port 465) ---
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS; // Use 'ssl'
-        $mail->Port       = 465; // Use port 465 for SMTPS
+        $mail->SMTPSecure = SMTP_SECURE; 
+        $mail->Port       = SMTP_PORT;
 
         // Recipients
         $mail->setFrom($admin_email, $admin_name);
